@@ -1,0 +1,67 @@
+# Roadmap
+
+The full course plan. Phases ship one at a time. Each chapter is a book
+page (`book/`) plus a set of exercises (`exercises/`) with matching answers
+(`solutions/`). Every phase ends in a small project that combines what came
+before.
+
+Status legend: ✅ shipped · 🔜 next · ⬜ planned
+
+## Phase 0 — Setup ✅
+- Install uv, editor, run the watcher, learn the `# I AM NOT DONE` mechanic.
+
+## Phase 1 — Fundamentals
+The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
+
+- ✅ **1. Variables** — dynamic typing, rebinding, f-strings, unpacking,
+  augmented assignment, constants-by-convention, `None`.
+- ✅ **2. Numbers & booleans** — `//` vs `/`, `%`, `**`, unlimited ints,
+  truthiness, `and`/`or` returning operands, chained comparisons.
+- ✅ **3. Strings** — indexing/slicing, immutability, common methods,
+  `split`/`join`, f-string formatting, membership.
+- ✅ **4. Control flow** — `if`/`elif`/`else`, ternary, `for`/`range`,
+  `enumerate`, `while`, `break`/`continue`, `for...else`, `match`.
+- ✅ **5. Functions** — return/`None`, defaults & keyword args, the mutable
+  default trap, tuple returns, `*args`/`**kwargs`, scope & `global`.
+- 🔜 **6. Lists & tuples** — mutability, methods, slicing, unpacking.
+- ⬜ **7. Dicts & sets** — lookup, iteration, `get`, membership.
+- ⬜ **8. Comprehensions** — list/dict/set, conditions, when NOT to.
+- ⬜ **9. Errors & exceptions** — `try`/`except`/`else`/`finally`, raising.
+- ⬜ **10. Modules & imports** — files, packages, `if __name__`.
+- ⬜ **Project:** a small command-line tool (e.g. a todo tracker).
+
+## Phase 2 — Intermediate / idiomatic Python
+- ⬜ Classes & OOP, dunder methods
+- ⬜ Iterators & generators (`yield`)
+- ⬜ Decorators
+- ⬜ Context managers (`with`)
+- ⬜ Type hints in depth
+- ⬜ Dataclasses & enums
+- ⬜ File I/O and paths
+- ⬜ A tour of the standard library (`collections`, `itertools`, `pathlib`…)
+- ⬜ **Project:** parse and report on a real data file.
+
+## Phase 3 — Real-world toolbelt
+- ⬜ Virtual envs & packaging with uv
+- ⬜ Testing with pytest (writing your own tests)
+- ⬜ Logging
+- ⬜ `async` / `await` fundamentals
+- ⬜ HTTP basics (making and understanding requests)
+
+## Phase 4 — FastAPI
+- ⬜ First endpoint, running with uvicorn
+- ⬜ Path & query parameters
+- ⬜ Pydantic models
+- ⬜ Request bodies & validation
+- ⬜ Dependency injection
+- ⬜ Databases with SQLModel
+- ⬜ Auth
+- ⬜ Testing an API
+- ⬜ Deployment
+- ⬜ **Project:** a small but complete JSON API.
+
+---
+
+**Teaching each phase:** ask for "the next chapter" and the exercises,
+book page, and solutions get added, with the manifest (`info.toml`)
+extended so the watcher picks them up automatically.

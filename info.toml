@@ -66,3 +66,229 @@ Python has no `const`. UPPER_CASE names are a convention meaning
 Compare against it with `is`, not `==`:
     result is None
 """
+
+[[exercises]]
+name = "numbers1"
+dir = "02_numbers"
+hint = """
+`/` is true division and always returns a float, so 7 / 2 is 3.5.
+`//` is floor division and returns an int here, so 7 // 2 is 3.
+"""
+
+[[exercises]]
+name = "numbers2"
+dir = "02_numbers"
+hint = """
+`%` is the remainder: 17 % 5. `**` is power: 3 ** 3.
+For even/odd, a number is even when its remainder mod 2 is zero:
+    is_even = 42 % 2 == 0
+"""
+
+[[exercises]]
+name = "numbers3"
+dir = "02_numbers"
+hint = """
+`2 ** 100` just works — no overflow. `int("256")` parses a string into an
+int. `int(3.9)` truncates toward zero, giving 3 (not 4).
+"""
+
+[[exercises]]
+name = "numbers4"
+dir = "02_numbers"
+hint = """
+`bool([])` is False (empty containers are falsy); `bool("hi")` is True.
+Because True == 1 and False == 0, you can literally add them:
+    total = True + True + False
+"""
+
+[[exercises]]
+name = "numbers5"
+dir = "02_numbers"
+hint = """
+`or` returns the first truthy operand, otherwise the last one:
+    display = name or "Anonymous"
+    first_truthy = 0 or "" or "found" or "later"   # -> "found"
+"""
+
+[[exercises]]
+name = "numbers6"
+dir = "02_numbers"
+hint = """
+Chain the comparison directly: `0 < x < 100`.
+Combine conditions with `and`: `x % 2 == 0 and x > 10`.
+"""
+
+[[exercises]]
+name = "strings1"
+dir = "03_strings"
+hint = """
+Index with brackets: word[0] is the first char, word[-1] the last.
+Slice with word[1:4] (stop is exclusive). Reverse with word[::-1].
+"""
+
+[[exercises]]
+name = "strings2"
+dir = "03_strings"
+hint = """
+Strings are immutable, so methods return NEW strings — capture them:
+    shout = greeting.upper()
+    swapped = greeting.replace("l", "L")
+greeting itself stays "hello".
+"""
+
+[[exercises]]
+name = "strings3"
+dir = "03_strings"
+hint = """
+Chain the methods: raw.strip() trims whitespace, then .lower() lowercases.
+cleaned.startswith("Hello") returns the bool you want.
+"""
+
+[[exercises]]
+name = "strings4"
+dir = "03_strings"
+hint = """
+csv.split(",") gives the list. To rejoin, call join on the SEPARATOR:
+    joined = " | ".join(parts)
+"""
+
+[[exercises]]
+name = "strings5"
+dir = "03_strings"
+hint = """
+Format inside the braces after a colon:
+    price = f"{3.5:.2f}"    # "3.50"
+    padded = f"{7:03d}"     # "007"
+"""
+
+[[exercises]]
+name = "strings6"
+dir = "03_strings"
+hint = """
+"cat" in sentence is a bool. len(sentence) is the length.
+sentence.count("the") counts occurrences.
+"""
+
+[[exercises]]
+name = "flow1"
+dir = "04_control_flow"
+hint = """
+Order the branches from highest to lowest so the first matching one wins:
+    if score >= 90: grade = "A"
+    elif score >= 80: grade = "B"
+    elif score >= 70: grade = "C"
+    else: grade = "F"
+"""
+
+[[exercises]]
+name = "flow2"
+dir = "04_control_flow"
+hint = """
+Conditional expression, value first:
+    parity = "even" if n % 2 == 0 else "odd"
+"""
+
+[[exercises]]
+name = "flow3"
+dir = "04_control_flow"
+hint = """
+range's stop is exclusive, so 1..100 inclusive is range(1, 101).
+Even numbers 0..10: range(0, 11, 2). Accumulate with += and .append().
+"""
+
+[[exercises]]
+name = "flow4"
+dir = "04_control_flow"
+hint = """
+Halving loop: while n > 0: n //= 2; steps += 1.
+Odd sum: inside the for loop, `if i % 2 == 0: continue` skips evens before
+you add i to odd_sum.
+"""
+
+[[exercises]]
+name = "flow5"
+dir = "04_control_flow"
+hint = """
+enumerate gives (index, value):
+    for i, letter in enumerate(letters):
+        indexed.append(f"{i}:{letter}")
+"""
+
+[[exercises]]
+name = "flow6"
+dir = "04_control_flow"
+hint = """
+Put the `else` at the same indentation as `for`. It runs only if no `break`
+happened. Break as soon as you find x > 10 and store it in `found`.
+"""
+
+[[exercises]]
+name = "flow7"
+dir = "04_control_flow"
+hint = """
+    match command:
+        case "start": action = "running"
+        case "stop":  action = "halted"
+        case _:       action = "unknown"
+"""
+
+[[exercises]]
+name = "func1"
+dir = "05_functions"
+hint = """
+    def greet(name):
+        return f"Hello, {name}!"
+Indent the body; `return` hands the value back.
+"""
+
+[[exercises]]
+name = "func2"
+dir = "05_functions"
+hint = """
+Give remember a body that calls history.append(item) and has NO return
+statement — so it returns None automatically.
+"""
+
+[[exercises]]
+name = "func3"
+dir = "05_functions"
+hint = """
+    def greet(name, greeting="Hello"):
+        return f"{greeting}, {name}!"
+The default makes `greeting` optional; callers can also pass greeting=... .
+"""
+
+[[exercises]]
+name = "func4"
+dir = "05_functions"
+hint = """
+Change the signature to `target=None`, then at the top of the body:
+    if target is None:
+        target = []
+That gives every call its own fresh list instead of one shared list.
+"""
+
+[[exercises]]
+name = "func5"
+dir = "05_functions"
+hint = """
+Return both values as a tuple:
+    return a // b, a % b
+The caller unpacks with  q, r = split_div(17, 5).
+"""
+
+[[exercises]]
+name = "func6"
+dir = "05_functions"
+hint = """
+*nums collects positional args into a tuple; return sum(nums).
+**attrs collects keyword args into a dict; return len(attrs).
+"""
+
+[[exercises]]
+name = "func7"
+dir = "05_functions"
+hint = """
+scale just reads the global: `return x * multiplier`.
+bump must declare `global counter` before doing `counter += 1`.
+"""
