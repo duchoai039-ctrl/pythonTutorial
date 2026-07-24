@@ -1,0 +1,68 @@
+# Pythonlings exercise manifest.
+#
+# Exercises are attempted in the order listed here. Each entry maps to
+#     exercises/<dir>/<name>.py
+# and carries a hint you can reveal with:
+#     plings hint <name>
+#
+# To add a new exercise: drop a file in exercises/, then add a block here.
+
+[[exercises]]
+name = "intro1"
+dir = "00_intro"
+hint = """
+Nothing is broken here yet. Just delete the line that says
+    # I AM NOT DONE
+at the top of the file and save. The watcher will notice and move you on.
+"""
+
+[[exercises]]
+name = "variables1"
+dir = "01_variables"
+hint = """
+Python has no `let`, `var`, or type keyword. A variable exists the moment
+you assign to it:
+    answer = 42
+Give `answer` the value 42.
+"""
+
+[[exercises]]
+name = "variables2"
+dir = "01_variables"
+hint = """
+Reassigning a name to a new value — even a different type — is fine in
+Python. `str(x)` returns the string form of x, so:
+    x = str(x)
+turns the int 10 into the string "10". An f-string interpolates values
+inside braces: f"x is {x}".
+"""
+
+[[exercises]]
+name = "variables3"
+dir = "01_variables"
+hint = """
+Multiple assignment packs the right side into a tuple and unpacks it into
+the names on the left:
+    a, b = 1, 2
+That is also why swapping needs no temporary variable:
+    a, b = b, a
+"""
+
+[[exercises]]
+name = "variables4"
+dir = "01_variables"
+hint = """
+Augmented assignment: `total += 5` is shorthand for `total = total + 5`.
+You can unpack any sequence, including a list:
+    width, height = [3, 4]
+"""
+
+[[exercises]]
+name = "variables5"
+dir = "01_variables"
+hint = """
+Python has no `const`. UPPER_CASE names are a convention meaning
+"treat me as constant". `None` is the no-value object (like null / nil).
+Compare against it with `is`, not `==`:
+    result is None
+"""
