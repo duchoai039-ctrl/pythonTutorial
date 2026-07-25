@@ -38,7 +38,11 @@ The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
   *(Pulled forward from Phase 2 because FastAPI is built on type hints.)*
 - ✅ **12. Nested data & JSON** — nested indexing, records, group-by,
   `json.dumps`/`loads`, the type mapping, the parse→transform→serialize loop.
-- 🔜 **Project:** a small command-line tool (e.g. a todo tracker).
+- ✅ **13. Idioms & shortcuts** — `lambda`, `sorted`/`max` with `key=`, `zip`,
+  dict merge `{**a, **b}`, `*`/`**` spreading in literals and calls.
+- ✅ **Project:** a command-line to-do app —
+  [`projects/01_todo/`](projects/01_todo/). Implement `todo/core.py`; a CLI and
+  JSON storage are provided. Combines Ch.5–13.
 
 ## Phase 2 — Intermediate / idiomatic Python
 - ⬜ Classes & OOP, dunder methods

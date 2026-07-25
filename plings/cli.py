@@ -73,7 +73,9 @@ def _print_all_done(total: int) -> None:
     print(ui.green(ui.bold("  🎉 All exercises complete!")))
     print()
     print(f"  You finished all {total} exercises. Nice work.")
-    print(ui.dim("  Ask for the next chapter, or browse the book/ folder to review."))
+    print()
+    print("  Next up: the capstone project — build a real command-line to-do app.")
+    print(ui.dim("  See projects/01_todo/README.md, then run `python check.py` in that folder."))
 
 
 def cmd_watch(exercises: list[Exercise]) -> int:

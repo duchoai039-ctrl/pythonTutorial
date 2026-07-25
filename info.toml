@@ -718,3 +718,53 @@ hint = """
     summary = {"orders": len(orders), "total": total}
     out = json.dumps(summary)
 """
+
+[[exercises]]
+name = "idiom1"
+dir = "13_idioms"
+hint = """
+    double = lambda n: n * 2
+    add = lambda a, b: a + b
+"""
+
+[[exercises]]
+name = "idiom2"
+dir = "13_idioms"
+hint = """
+    by_age = sorted(people, key=lambda p: p["age"])
+    oldest = max(people, key=lambda p: p["age"])
+    names_by_age = [p["name"] for p in by_age]
+"""
+
+[[exercises]]
+name = "idiom3"
+dir = "13_idioms"
+hint = """
+    pairs = list(zip(names, scores))
+    as_dict = dict(zip(names, scores))
+    labeled = [f"{n}:{s}" for n, s in zip(names, scores)]
+"""
+
+[[exercises]]
+name = "idiom4"
+dir = "13_idioms"
+hint = """
+Spread both dicts; overrides come last so they win:
+    settings = {**defaults, **overrides}
+"""
+
+[[exercises]]
+name = "idiom5"
+dir = "13_idioms"
+hint = """
+    joined = [*a, *b]
+    framed = [0, *a, 99]
+"""
+
+[[exercises]]
+name = "idiom6"
+dir = "13_idioms"
+hint = """
+    from_list = describe(*args_list)
+    from_dict = describe(**kwargs_dict)
+"""

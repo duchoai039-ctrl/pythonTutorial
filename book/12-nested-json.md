@@ -117,8 +117,7 @@ like magic.
 
 ---
 
-That's nested data and JSON — and the end of the extended fundamentals. Next in
-the roadmap is the Phase 1 project. Back to the terminal — the watcher is on
-`data1`.
+That's nested data and JSON. Back to the terminal — the watcher is on `data1`.
 
-Previous: **[Chapter 11 — Type hints](11-type-hints.md)**
+Previous: **[Chapter 11 — Type hints](11-type-hints.md)** ·
+Next: **[Chapter 13 — Idioms & shortcuts](13-idioms.md)**
