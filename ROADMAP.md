@@ -23,20 +23,30 @@ The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
   `enumerate`, `while`, `break`/`continue`, `for...else`, `match`.
 - ✅ **5. Functions** — return/`None`, defaults & keyword args, the mutable
   default trap, tuple returns, `*args`/`**kwargs`, scope & `global`.
-- 🔜 **6. Lists & tuples** — mutability, methods, slicing, unpacking.
-- ⬜ **7. Dicts & sets** — lookup, iteration, `get`, membership.
-- ⬜ **8. Comprehensions** — list/dict/set, conditions, when NOT to.
-- ⬜ **9. Errors & exceptions** — `try`/`except`/`else`/`finally`, raising.
-- ⬜ **10. Modules & imports** — files, packages, `if __name__`.
-- ⬜ **Project:** a small command-line tool (e.g. a todo tracker).
+- ✅ **6. Lists & tuples** — mutation & methods, `sort` vs `sorted`,
+  reference-vs-copy, tuples & the 1-tuple comma, star unpacking, builtins.
+- ✅ **7. Dicts & sets** — lookup vs `.get`, iteration & insertion order,
+  the counting idiom, `update`/`pop`/`del`, set algebra, dedup.
+- ✅ **8. Comprehensions** — list/dict/set, filter vs transform, generator
+  expressions with `sum`/`any`/`all`, flattening, when NOT to.
+- ✅ **9. Errors & exceptions** — `try`/`except`/`else`/`finally`, `as`,
+  tuple-catch, `raise`, custom exceptions, EAFP.
+- ✅ **10. Modules & imports** — `import`/`from`/`as`, own modules, the
+  `if __name__` guard, packages, the import search path.
+- ✅ **11. Type hints** — variable & function annotations, `list[int]`/
+  `dict[str, int]`, `X | None`, not-enforced-at-runtime, dataclasses preview.
+  *(Pulled forward from Phase 2 because FastAPI is built on type hints.)*
+- ✅ **12. Nested data & JSON** — nested indexing, records, group-by,
+  `json.dumps`/`loads`, the type mapping, the parse→transform→serialize loop.
+- 🔜 **Project:** a small command-line tool (e.g. a todo tracker).
 
 ## Phase 2 — Intermediate / idiomatic Python
 - ⬜ Classes & OOP, dunder methods
 - ⬜ Iterators & generators (`yield`)
 - ⬜ Decorators
 - ⬜ Context managers (`with`)
-- ⬜ Type hints in depth
-- ⬜ Dataclasses & enums
+- ⬜ Advanced typing (Generics, `Protocol`, `TypedDict`) — basics now in Ch.11
+- ⬜ Dataclasses (in depth) & enums
 - ⬜ File I/O and paths
 - ⬜ A tour of the standard library (`collections`, `itertools`, `pathlib`…)
 - ⬜ **Project:** parse and report on a real data file.

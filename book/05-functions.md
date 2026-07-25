@@ -139,4 +139,5 @@ That's the end of the fundamentals loop. From here the roadmap moves into
 collections (lists, tuples, dicts, sets). Back to the terminal — the watcher
 is on `func1`.
 
-Previous: **[Chapter 4 — Control flow](04-control-flow.md)**
+Previous: **[Chapter 4 — Control flow](04-control-flow.md)** ·
+Next: **[Chapter 6 — Lists & tuples](06-lists.md)**
