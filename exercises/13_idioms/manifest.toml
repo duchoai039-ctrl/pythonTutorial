@@ -1,0 +1,49 @@
+# Manifest for exercises/13_idioms/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "idiom1"
+hint = """
+double = lambda n: n * 2
+    add = lambda a, b: a + b
+"""
+
+[[exercises]]
+name = "idiom2"
+hint = """
+by_age = sorted(people, key=lambda p: p["age"])
+    oldest = max(people, key=lambda p: p["age"])
+    names_by_age = [p["name"] for p in by_age]
+"""
+
+[[exercises]]
+name = "idiom3"
+hint = """
+pairs = list(zip(names, scores))
+    as_dict = dict(zip(names, scores))
+    labeled = [f"{n}:{s}" for n, s in zip(names, scores)]
+"""
+
+[[exercises]]
+name = "idiom4"
+hint = """
+Spread both dicts; overrides come last so they win:
+    settings = {**defaults, **overrides}
+"""
+
+[[exercises]]
+name = "idiom5"
+hint = """
+joined = [*a, *b]
+    framed = [0, *a, 99]
+"""
+
+[[exercises]]
+name = "idiom6"
+hint = """
+from_list = describe(*args_list)
+    from_dict = describe(**kwargs_dict)
+"""

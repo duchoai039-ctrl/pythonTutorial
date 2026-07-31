@@ -1,0 +1,59 @@
+# Manifest for exercises/08_comprehensions/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "comp1"
+hint = """
+doubled = [n * 2 for n in nums]
+    lengths = [len(w) for w in words]
+"""
+
+[[exercises]]
+name = "comp2"
+hint = """
+Put the filter at the end:
+    evens = [n for n in nums if n % 2 == 0]
+    long_words = [w for w in words if len(w) >= 4]
+"""
+
+[[exercises]]
+name = "comp3"
+hint = """
+Filter drops items (if at the end): [n for n in nums if n > 0].
+Transform keeps all items (conditional expression at the front):
+    [n if n > 0 else 0 for n in nums]
+"""
+
+[[exercises]]
+name = "comp4"
+hint = """
+lengths = {w: len(w) for w in words}
+    as_dict = {key: value for key, value in pairs}
+"""
+
+[[exercises]]
+name = "comp5"
+hint = """
+Use braces with one expression:
+    distinct_lengths = {len(w) for w in words}
+    first_letters = {w[0] for w in words}
+"""
+
+[[exercises]]
+name = "comp6"
+hint = """
+Parentheses make a generator expression:
+    sum_squares = sum(n * n for n in nums)
+    any_negative = any(n < 0 for n in nums)
+"""
+
+[[exercises]]
+name = "comp7"
+hint = """
+Two for-clauses, outer first:
+    flat = [x for row in matrix for x in row]
+    flat_evens = [x for row in matrix for x in row if x % 2 == 0]
+"""

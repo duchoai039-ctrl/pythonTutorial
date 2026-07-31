@@ -1,0 +1,50 @@
+# Manifest for exercises/03_strings/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "strings1"
+hint = """
+Index with brackets: word[0] is the first char, word[-1] the last.
+Slice with word[1:4] (stop is exclusive). Reverse with word[::-1].
+"""
+
+[[exercises]]
+name = "strings2"
+hint = """
+Strings are immutable, so methods return NEW strings — capture them:
+    shout = greeting.upper()
+    swapped = greeting.replace("l", "L")
+greeting itself stays "hello".
+"""
+
+[[exercises]]
+name = "strings3"
+hint = """
+Chain the methods: raw.strip() trims whitespace, then .lower() lowercases.
+cleaned.startswith("Hello") returns the bool you want.
+"""
+
+[[exercises]]
+name = "strings4"
+hint = """
+csv.split(",") gives the list. To rejoin, call join on the SEPARATOR:
+    joined = " | ".join(parts)
+"""
+
+[[exercises]]
+name = "strings5"
+hint = """
+Format inside the braces after a colon:
+    price = f"{3.5:.2f}"    # "3.50"
+    padded = f"{7:03d}"     # "007"
+"""
+
+[[exercises]]
+name = "strings6"
+hint = """
+"cat" in sentence is a bool. len(sentence) is the length.
+sentence.count("the") counts occurrences.
+"""

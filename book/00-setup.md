@@ -79,9 +79,14 @@ An exercise "passes" when the file runs with no error. Most files end in
 | Command | What it does |
 | --- | --- |
 | `uv run plings watch` | The main loop. Start here. |
-| `uv run plings list` | Show every exercise and whether it passes. |
-| `uv run plings run <name>` | Run a single exercise once. |
-| `uv run plings hint <name>` | Reveal the hint for an exercise. |
+| `uv run plings status` | Overall progress: drills, challenges, and projects. |
+| `uv run plings list` | Show every drill and whether it passes. |
+| `uv run plings run <name>` | Run a single drill once. |
+| `uv run plings hint <name>` | Reveal the hint for a drill. |
+
+Later, once you finish the drills, `challenges/` and `projects/` are separate
+folders you run directly — but `plings status` always shows your progress across
+all three.
 
 Stuck for more than a few minutes? Run the hint. Getting unstuck fast is
 more important than being stubborn.

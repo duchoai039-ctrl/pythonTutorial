@@ -10,10 +10,14 @@ from .core import (
     ROOT,
     Exercise,
     Result,
+    challenge_files,
     find_by_name,
     has_marker,
+    is_done,
     load_exercises,
+    project_dirs,
     run_exercise,
+    run_path,
 )
 
 POLL_SECONDS = 0.4
@@ -72,10 +76,12 @@ def _print_current(
 def _print_all_done(total: int) -> None:
     print(ui.green(ui.bold("  🎉 All exercises complete!")))
     print()
-    print(f"  You finished all {total} exercises. Nice work.")
+    print(f"  You finished all {total} drills. Nice work — but the real learning is next.")
     print()
-    print("  Next up: the capstone project — build a real command-line to-do app.")
-    print(ui.dim("  See projects/01_todo/README.md, then run `python check.py` in that folder."))
+    print("  Tier 2 · Challenges: one-problem, design-it-yourself puzzles.")
+    print(ui.dim("           cd challenges && python run.py"))
+    print("  Tier 3 · Projects: build real programs (to-do app → Sudoku solver).")
+    print(ui.dim("           see projects/01_todo/README.md and projects/03_sudoku/README.md"))
 
 
 def cmd_watch(exercises: list[Exercise]) -> int:
@@ -166,13 +172,45 @@ def cmd_list(exercises: list[Exercise]) -> int:
     return 0
 
 
+def _tier(label: str, done: int, total: int) -> None:
+    print(f"  {label}  " + ui.progress_bar(done, total) + f"  {done}/{total}")
+
+
+def cmd_status(exercises: list[Exercise]) -> int:
+    """Unified progress across all three tiers: drills, challenges, projects."""
+    drills_total = len(exercises)
+    drills_done = sum(1 for ex in exercises if is_done(ex))
+
+    challenges = challenge_files()
+    ch_done = sum(1 for f in challenges if run_path(f))
+
+    projects = project_dirs()
+    proj_results = [(d.name, run_path(d / "check.py", cwd=d)) for d in projects]
+    proj_done = sum(1 for _, ok in proj_results if ok)
+
+    print(ui.bold("Pythonlings — progress"))
+    print()
+    _tier("Drills     ", drills_done, drills_total)
+    _tier("Challenges ", ch_done, len(challenges))
+    _tier("Projects   ", proj_done, len(projects))
+    if proj_results:
+        print()
+        for name, ok in proj_results:
+            mark = ui.green("✓") if ok else ui.dim("·")
+            print(f"       {mark} {name}")
+    print()
+    print(ui.dim("  drills: `plings watch`   ·   challenges: challenges/run.py   ·   projects: each check.py"))
+    return 0
+
+
 def print_help() -> None:
     print(ui.bold("Pythonlings") + " — a Rustlings-style path through Python\n")
     print("Usage:")
     print("  plings watch           " + ui.dim("start the interactive watcher (start here!)"))
     print("  plings run <name>      " + ui.dim("run one exercise once"))
     print("  plings hint <name>     " + ui.dim("show the hint for an exercise"))
-    print("  plings list            " + ui.dim("show every exercise and its status"))
+    print("  plings list            " + ui.dim("show every drill and its status"))
+    print("  plings status          " + ui.dim("progress across drills, challenges & projects"))
     print()
     print(ui.dim("New here? Read book/00-setup.md, then run `plings watch`."))
 
@@ -199,6 +237,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_hint(exercises, rest[0])
     if cmd in ("list", "ls", "l"):
         return cmd_list(exercises)
+    if cmd in ("status", "progress", "st"):
+        return cmd_status(exercises)
     if cmd in ("-h", "--help", "help"):
         print_help()
         return 0

@@ -1,0 +1,55 @@
+# Manifest for exercises/06_lists/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "lists1"
+hint = """
+Assign to an index to change it: nums[0] = 10. nums.append(4) adds to the
+end. nums[-1] is the last element.
+"""
+
+[[exercises]]
+name = "lists2"
+hint = """
+letters.extend(["c", "d"]) adds both; letters.insert(0, "z") puts "z" first;
+last = letters.pop() removes and returns the final item.
+"""
+
+[[exercises]]
+name = "lists3"
+hint = """
+Use the builtin for a new list: new_sorted = sorted(data) (leaves data alone).
+Then data.sort() sorts data in place. Don't write `x = data.sort()` — that's
+None.
+"""
+
+[[exercises]]
+name = "lists4"
+hint = """
+shared = original makes another name for the SAME list.
+independent = original.copy() (or original[:]) makes a separate copy.
+"""
+
+[[exercises]]
+name = "lists5"
+hint = """
+point = (3, 4); then x, y = point. A one-element tuple needs the comma:
+solo = (42,).
+"""
+
+[[exercises]]
+name = "lists6"
+hint = """
+top, *others = scores puts the first in top and the rest (a list) in others.
+lead, *middle, last = scores captures the ends and the middle list.
+"""
+
+[[exercises]]
+name = "lists7"
+hint = """
+sum(nums), min(nums), max(nums); `9 in nums` is a bool;
+desc = sorted(nums, reverse=True).
+"""

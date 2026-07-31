@@ -1,0 +1,59 @@
+# Manifest for exercises/05_functions/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "func1"
+hint = """
+def greet(name):
+        return f"Hello, {name}!"
+Indent the body; `return` hands the value back.
+"""
+
+[[exercises]]
+name = "func2"
+hint = """
+Give remember a body that calls history.append(item) and has NO return
+statement — so it returns None automatically.
+"""
+
+[[exercises]]
+name = "func3"
+hint = """
+def greet(name, greeting="Hello"):
+        return f"{greeting}, {name}!"
+The default makes `greeting` optional; callers can also pass greeting=... .
+"""
+
+[[exercises]]
+name = "func4"
+hint = """
+Change the signature to `target=None`, then at the top of the body:
+    if target is None:
+        target = []
+That gives every call its own fresh list instead of one shared list.
+"""
+
+[[exercises]]
+name = "func5"
+hint = """
+Return both values as a tuple:
+    return a // b, a % b
+The caller unpacks with  q, r = split_div(17, 5).
+"""
+
+[[exercises]]
+name = "func6"
+hint = """
+*nums collects positional args into a tuple; return sum(nums).
+**attrs collects keyword args into a dict; return len(attrs).
+"""
+
+[[exercises]]
+name = "func7"
+hint = """
+scale just reads the global: `return x * multiplier`.
+bump must declare `global counter` before doing `counter += 1`.
+"""

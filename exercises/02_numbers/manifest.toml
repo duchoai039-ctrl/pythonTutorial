@@ -1,0 +1,50 @@
+# Manifest for exercises/02_numbers/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "numbers1"
+hint = """
+`/` is true division and always returns a float, so 7 / 2 is 3.5.
+`//` is floor division and returns an int here, so 7 // 2 is 3.
+"""
+
+[[exercises]]
+name = "numbers2"
+hint = """
+`%` is the remainder: 17 % 5. `**` is power: 3 ** 3.
+For even/odd, a number is even when its remainder mod 2 is zero:
+    is_even = 42 % 2 == 0
+"""
+
+[[exercises]]
+name = "numbers3"
+hint = """
+`2 ** 100` just works — no overflow. `int("256")` parses a string into an
+int. `int(3.9)` truncates toward zero, giving 3 (not 4).
+"""
+
+[[exercises]]
+name = "numbers4"
+hint = """
+`bool([])` is False (empty containers are falsy); `bool("hi")` is True.
+Because True == 1 and False == 0, you can literally add them:
+    total = True + True + False
+"""
+
+[[exercises]]
+name = "numbers5"
+hint = """
+`or` returns the first truthy operand, otherwise the last one:
+    display = name or "Anonymous"
+    first_truthy = 0 or "" or "found" or "later"   # -> "found"
+"""
+
+[[exercises]]
+name = "numbers6"
+hint = """
+Chain the comparison directly: `0 < x < 100`.
+Combine conditions with `and`: `x % 2 == 0 and x > 10`.
+"""

@@ -1,0 +1,61 @@
+# Manifest for exercises/04_control_flow/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "flow1"
+hint = """
+Order the branches from highest to lowest so the first matching one wins:
+    if score >= 90: grade = "A"
+    elif score >= 80: grade = "B"
+    elif score >= 70: grade = "C"
+    else: grade = "F"
+"""
+
+[[exercises]]
+name = "flow2"
+hint = """
+Conditional expression, value first:
+    parity = "even" if n % 2 == 0 else "odd"
+"""
+
+[[exercises]]
+name = "flow3"
+hint = """
+range's stop is exclusive, so 1..100 inclusive is range(1, 101).
+Even numbers 0..10: range(0, 11, 2). Accumulate with += and .append().
+"""
+
+[[exercises]]
+name = "flow4"
+hint = """
+Halving loop: while n > 0: n //= 2; steps += 1.
+Odd sum: inside the for loop, `if i % 2 == 0: continue` skips evens before
+you add i to odd_sum.
+"""
+
+[[exercises]]
+name = "flow5"
+hint = """
+enumerate gives (index, value):
+    for i, letter in enumerate(letters):
+        indexed.append(f"{i}:{letter}")
+"""
+
+[[exercises]]
+name = "flow6"
+hint = """
+Put the `else` at the same indentation as `for`. It runs only if no `break`
+happened. Break as soon as you find x > 10 and store it in `found`.
+"""
+
+[[exercises]]
+name = "flow7"
+hint = """
+match command:
+        case "start": action = "running"
+        case "stop":  action = "halted"
+        case _:       action = "unknown"
+"""

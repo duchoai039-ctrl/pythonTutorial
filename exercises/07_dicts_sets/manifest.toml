@@ -1,0 +1,54 @@
+# Manifest for exercises/07_dicts_sets/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "dicts1"
+hint = """
+ada_age = ages["ada"]. Add/update with ages["cara"] = 25 and ages["bob"] = 41.
+Membership on keys: has_dan = "dan" in ages.
+"""
+
+[[exercises]]
+name = "dicts2"
+hint = """
+apples = stock["apples"]. For a fallback use .get:
+    bananas = stock.get("bananas", 0)
+    pears = stock.get("pears")   # no default -> None
+"""
+
+[[exercises]]
+name = "dicts3"
+hint = """
+names = list(prices) gives the keys. total = sum(prices.values()).
+Loop pairs with: for name, price in prices.items(): pairs.append(f"{name}={price}")
+"""
+
+[[exercises]]
+name = "dicts4"
+hint = """
+Inside the loop over word:
+    counts[ch] = counts.get(ch, 0) + 1
+"""
+
+[[exercises]]
+name = "dicts5"
+hint = """
+config.update({"level": 2, "name": "app"}); was_debug = config.pop("debug");
+then del config["level"].
+"""
+
+[[exercises]]
+name = "sets1"
+hint = """
+unique = set(nums) drops duplicates. count = len(unique). has_two = 2 in unique.
+Remember: the empty set is set(), because {} is a dict.
+"""
+
+[[exercises]]
+name = "sets2"
+hint = """
+both = a & b (intersection); either = a | b (union); only_a = a - b (difference).
+"""

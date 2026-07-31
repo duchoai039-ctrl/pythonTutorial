@@ -1,0 +1,59 @@
+# Manifest for exercises/12_nested_json/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "data1"
+hint = """
+Chain the indexing: users[0]["name"], users[1]["age"].
+"""
+
+[[exercises]]
+name = "data2"
+hint = """
+apple_qty = inventory["apple"]["qty"].
+Bump in place: inventory["banana"]["qty"] += 5.
+"""
+
+[[exercises]]
+name = "data3"
+hint = """
+names = [p["name"] for p in products]
+    cheap = [p["name"] for p in products if p["price"] < 5]
+    total_stock = sum(p["stock"] for p in products)
+"""
+
+[[exercises]]
+name = "data4"
+hint = """
+for w in words:
+        by_letter.setdefault(w[0], []).append(w)
+"""
+
+[[exercises]]
+name = "data5"
+hint = """
+import json
+    text = json.dumps(data)
+True -> true and None -> null happen automatically.
+"""
+
+[[exercises]]
+name = "data6"
+hint = """
+parsed = json.loads(raw)
+    name = parsed["user"]["name"]
+    first_role = parsed["user"]["roles"][0]
+    count = parsed["count"]
+"""
+
+[[exercises]]
+name = "data7"
+hint = """
+orders = json.loads(raw)
+    total = sum(order["amount"] for order in orders)
+    summary = {"orders": len(orders), "total": total}
+    out = json.dumps(summary)
+"""

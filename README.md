@@ -29,8 +29,9 @@ in your editor, do what the comments say, and save. Full walkthrough:
 
 ## How it works
 
-- Exercises live in [`exercises/`](exercises/), grouped by chapter and run in
-  the order set by [`info.toml`](info.toml).
+- Exercises live in [`exercises/`](exercises/), grouped by chapter. Each chapter
+  folder carries its own `manifest.toml` (its drills + hints, in order); the
+  watcher reads them all in folder order.
 - Each file starts with `# I AM NOT DONE`. Solve the **TASK** in the comments,
   then delete that marker line to advance.
 - An exercise passes when the file runs with no error — most end in `assert`
@@ -41,23 +42,34 @@ in your editor, do what the comments say, and save. Full walkthrough:
 | Command | What it does |
 | --- | --- |
 | `uv run plings watch` | The main interactive loop. **Start here.** |
-| `uv run plings list` | Show every exercise and its status. |
-| `uv run plings run <name>` | Run a single exercise once. |
-| `uv run plings hint <name>` | Reveal the hint for an exercise. |
+| `uv run plings status` | Progress across all three tiers (drills, challenges, projects). |
+| `uv run plings list` | Show every drill and its status. |
+| `uv run plings run <name>` | Run a single drill once. |
+| `uv run plings hint <name>` | Reveal the hint for a drill. |
 
 ## Curriculum
 
-**86 exercises across 13 chapters, then a capstone project.** Each chapter is a
-[book page](book/) you read, a set of drills, and reference solutions.
+The course teaches on **three tiers**, from learning the syntax to thinking like
+a programmer:
 
-1. Variables · 2. Numbers & booleans · 3. Strings · 4. Control flow ·
-5. Functions · 6. Lists & tuples · 7. Dicts & sets · 8. Comprehensions ·
-9. Errors & exceptions · 10. Modules & imports · 11. Type hints ·
-12. Nested data & JSON · 13. Idioms & shortcuts
+- **Drills** ([`exercises/`](exercises/)) — 86 across 13 chapters. Small,
+  fill-in-the-blank, watched by `plings`. Build syntax & idiom fluency.
+- **Challenges** ([`challenges/`](challenges/)) — one real problem each, almost
+  no scaffolding: *you* pick the approach. The intermediate, think-for-yourself
+  tier.
+- **Projects** ([`projects/`](projects/)) — three per phase, increasing in
+  difficulty, often games. Multi-file programs where you own the design.
 
-Then **[Project 1 — a command-line to-do app](projects/01_todo/)**: you
-implement one module and get a working, JSON-persisted CLI that ties chapters
-5–13 together.
+**Phase 1 chapters:** 1. Variables · 2. Numbers & booleans · 3. Strings ·
+4. Control flow · 5. Functions · 6. Lists & tuples · 7. Dicts & sets ·
+8. Comprehensions · 9. Errors & exceptions · 10. Modules & imports ·
+11. Type hints · 12. Nested data & JSON · 13. Idioms & shortcuts.
+
+**Phase 1 challenges:** caesar cipher, roman numerals, balanced brackets, word
+frequency, list flattening.
+
+**Phase 1 projects:** 01 to-do app (warm-up) → 02 Conway's Game of Life →
+**03 Sudoku solver** (backtracking — the hard one).
 
 Type hints and JSON land inside the fundamentals on purpose — they're the
 groundwork for the FastAPI phase, where both are everywhere.
@@ -65,14 +77,19 @@ groundwork for the FastAPI phase, where both are everywhere.
 ## Layout
 
 ```
-book/         short chapter pages you read before each set of exercises
-exercises/    the broken programs you fix (this is the course)
-solutions/    reference answers (for the teacher / when truly stuck)
-projects/     capstone projects (start with 01_todo)
+book/         short chapter pages you read before each set of drills
+exercises/    tier 1 — the drills you fix (watched by plings)
+              each chapter folder has a manifest.toml: its drills + hints, in order
+challenges/   tier 2 — one-problem, design-it-yourself katas (challenges/run.py)
+projects/     tier 3 — multi-file projects, 3 per phase (each has its own check.py)
+solutions/    reference answers, mirroring exercises/, challenges/, and projects/
 plings/       the watcher/runner CLI (pure standard library, no deps)
-info.toml     the ordered list of exercises + hints
 ROADMAP.md    the full plan: Fundamentals → idiomatic Python → FastAPI
 ```
+
+Drills run through `uv run plings watch`. Challenges and projects are standalone
+— `cd` into them and run `python run.py` / `python check.py` (or `uv run
+python ...`).
 
 ## Where it's going
 
@@ -87,6 +104,8 @@ Reference answers are in [`solutions/`](solutions/), mirroring the exercise
 layout (the project's reference `core.py` lives in
 [`solutions/project_01_todo/`](solutions/project_01_todo/)).
 
-To add an exercise: drop a file in `exercises/<chapter>/`, then add a matching
-block to `info.toml` and the watcher picks it up. To add a chapter, also write a
-`book/` page and link it from the neighbouring pages.
+To add a drill: drop a file in `exercises/<chapter>/`, then add a matching block
+to that chapter's `manifest.toml` and the watcher picks it up. To add a chapter:
+create a new numbered `exercises/NN_name/` folder with its own `manifest.toml`
+(nothing central to edit), then write a `book/` page and link it from the
+neighbouring pages.

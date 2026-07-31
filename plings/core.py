@@ -10,8 +10,8 @@ from pathlib import Path
 
 MARKER = "# I AM NOT DONE"
 ROOT = Path(__file__).resolve().parent.parent
-INFO = ROOT / "info.toml"
 EXERCISES_DIR = ROOT / "exercises"
+MANIFEST_NAME = "manifest.toml"  # one per chapter, co-located with its drills
 RUN_TIMEOUT = 15  # seconds; guards against accidental infinite loops
 
 
@@ -35,15 +35,28 @@ class Result:
 
 
 def load_exercises() -> list[Exercise]:
-    data = tomllib.loads(INFO.read_text(encoding="utf-8"))
-    return [
-        Exercise(
-            name=item["name"],
-            dir=item["dir"],
-            hint=item.get("hint", "").strip(),
-        )
-        for item in data.get("exercises", [])
-    ]
+    """Load every chapter's manifest.toml, in folder order (00_, 01_, ...).
+
+    Each chapter owns exercises/<chapter>/manifest.toml, so the drill list grows
+    by adding folders — no central file to edit. A chapter's position comes from
+    its (zero-padded, numbered) folder name; order within a chapter comes from
+    its manifest.
+    """
+    out: list[Exercise] = []
+    for chapter in sorted(p for p in EXERCISES_DIR.iterdir() if p.is_dir()):
+        manifest = chapter / MANIFEST_NAME
+        if not manifest.exists():
+            continue
+        data = tomllib.loads(manifest.read_text(encoding="utf-8"))
+        for item in data.get("exercises", []):
+            out.append(
+                Exercise(
+                    name=item["name"],
+                    dir=chapter.name,
+                    hint=item.get("hint", "").strip(),
+                )
+            )
+    return out
 
 
 def has_marker(ex: Exercise) -> bool:
@@ -86,3 +99,42 @@ def find_by_name(exercises: list[Exercise], name: str) -> Exercise | None:
         if ex.name == name:
             return ex
     return None
+
+
+# --- the other two tiers: challenges/ and projects/ -----------------------
+
+CHALLENGES_DIR = ROOT / "challenges"
+PROJECTS_DIR = ROOT / "projects"
+
+
+def run_path(path: Path, cwd: Path | None = None) -> bool:
+    """Run a Python file as a script; return True if it exits with code 0."""
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(path)],
+            capture_output=True,
+            text=True,
+            timeout=RUN_TIMEOUT,
+            cwd=str(cwd) if cwd else None,
+        )
+    except (subprocess.TimeoutExpired, OSError):
+        return False
+    return proc.returncode == 0
+
+
+def challenge_files() -> list[Path]:
+    """Every challenge file (challenges/<phase>/*.py). A challenge is 'done' when
+    it runs cleanly."""
+    if not CHALLENGES_DIR.exists():
+        return []
+    return sorted(p for p in CHALLENGES_DIR.glob("*/*.py") if p.name != "__init__.py")
+
+
+def project_dirs() -> list[Path]:
+    """Every project directory that carries a check.py. A project is 'done' when
+    its check.py exits 0."""
+    if not PROJECTS_DIR.exists():
+        return []
+    return sorted(
+        d for d in PROJECTS_DIR.iterdir() if d.is_dir() and (d / "check.py").exists()
+    )

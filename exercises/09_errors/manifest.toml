@@ -1,0 +1,70 @@
+# Manifest for exercises/09_errors/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "err1"
+hint = """
+good = int(good_text). For the risky one:
+    try:
+        bad = int(bad_text)
+    except ValueError:
+        bad = -1
+"""
+
+[[exercises]]
+name = "err2"
+hint = """
+try:
+        result = a / b
+    except ZeroDivisionError as err:
+        result = None
+        msg = str(err)
+"""
+
+[[exercises]]
+name = "err3"
+hint = """
+Catch both types with a tuple:
+    except (KeyError, IndexError):
+        value = "missing"
+"""
+
+[[exercises]]
+name = "err4"
+hint = """
+def set_age(age):
+        if age < 0:
+            raise ValueError("age must be non-negative")
+        return age
+"""
+
+[[exercises]]
+name = "err5"
+hint = """
+Fill except/else/finally to append their own names. Since the try raises,
+the run order is try -> except -> finally (else is skipped).
+"""
+
+[[exercises]]
+name = "err6"
+hint = """
+class InsufficientFunds(Exception):
+        pass
+    def withdraw(balance, amount):
+        if amount > balance:
+            raise InsufficientFunds("not enough balance")
+        return balance - amount
+"""
+
+[[exercises]]
+name = "err7"
+hint = """
+def to_number(text):
+        try:
+            return int(text)
+        except ValueError:
+            return None
+"""

@@ -1,9 +1,23 @@
 # Roadmap
 
-The full course plan. Phases ship one at a time. Each chapter is a book
-page (`book/`) plus a set of exercises (`exercises/`) with matching answers
-(`solutions/`). Every phase ends in a small project that combines what came
-before.
+The full course plan. Phases ship one at a time.
+
+## Three tiers of practice
+
+The course teaches on three levels, from "learn the syntax" to "think like a
+programmer":
+
+1. **Drills** — `exercises/`, one per concept. Small, fill-in-the-blank, watched
+   by `plings`. Build syntax and idiom familiarity.
+2. **Challenges** — `challenges/`. One real problem each, almost no scaffolding:
+   *you* choose the approach (a stack? recursion? which data structure?). The
+   intermediate tier where thinking starts.
+3. **Projects** — `projects/`. **Three per phase, increasing in difficulty**,
+   often games. Multi-file programs where you own the design. The last one in
+   each phase is meant to be genuinely hard.
+
+Every chapter is a book page (`book/`) plus drills, with matching answers in
+`solutions/`.
 
 Status legend: ✅ shipped · 🔜 next · ⬜ planned
 
@@ -40,9 +54,18 @@ The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
   `json.dumps`/`loads`, the type mapping, the parse→transform→serialize loop.
 - ✅ **13. Idioms & shortcuts** — `lambda`, `sorted`/`max` with `key=`, `zip`,
   dict merge `{**a, **b}`, `*`/`**` spreading in literals and calls.
-- ✅ **Project:** a command-line to-do app —
-  [`projects/01_todo/`](projects/01_todo/). Implement `todo/core.py`; a CLI and
-  JSON storage are provided. Combines Ch.5–13.
+
+**Challenges** ([`challenges/phase1/`](challenges/phase1/)) ✅ — `caesar_cipher`,
+`roman_to_int`, `balanced_brackets`, `word_frequency`, `flatten`.
+
+**Projects** (increasing difficulty):
+- ✅ **01 · To-do app** ([`projects/01_todo/`](projects/01_todo/)) — warm-up
+  integration. Implement `todo/core.py`; CLI + JSON storage provided.
+- ✅ **02 · Conway's Game of Life**
+  ([`projects/02_game_of_life/`](projects/02_game_of_life/)) — grid logic and
+  pure functions; build each generation from the old one without mutating it.
+- ✅ **03 · Sudoku solver** ([`projects/03_sudoku/`](projects/03_sudoku/)) —
+  the hard one: backtracking, recursion, search. Implement `sudoku/core.py`.
 
 ## Phase 2 — Intermediate / idiomatic Python
 - ⬜ Classes & OOP, dunder methods
@@ -53,7 +76,10 @@ The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
 - ⬜ Dataclasses (in depth) & enums
 - ⬜ File I/O and paths
 - ⬜ A tour of the standard library (`collections`, `itertools`, `pathlib`…)
-- ⬜ **Project:** parse and report on a real data file.
+- ⬜ Challenges: OOP/iterator/generator katas
+- ⬜ Projects (increasing difficulty): a card-deck / bank-account model → a
+  text-adventure engine → **chess** (the OOP showcase: pieces, board, move
+  rules — the hard one).
 
 ## Phase 3 — Real-world toolbelt
 - ⬜ Virtual envs & packaging with uv
@@ -61,6 +87,9 @@ The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
 - ⬜ Logging
 - ⬜ `async` / `await` fundamentals
 - ⬜ HTTP basics (making and understanding requests)
+- ⬜ Challenges: testing & async katas
+- ⬜ Projects (increasing difficulty): a CLI tool with tests → a web scraper →
+  an async job runner / port scanner (the hard one).
 
 ## Phase 4 — FastAPI
 - ⬜ First endpoint, running with uvicorn
@@ -72,10 +101,13 @@ The "Rust Book ch. 1–9" equivalent, tuned for people who already program.
 - ⬜ Auth
 - ⬜ Testing an API
 - ⬜ Deployment
-- ⬜ **Project:** a small but complete JSON API.
+- ⬜ Challenges: endpoint / validation katas
+- ⬜ Projects (increasing difficulty): a URL shortener → a notes/CRUD API with a
+  database → a full auth'd JSON API with tests & deployment (the hard one).
 
 ---
 
-**Teaching each phase:** ask for "the next chapter" and the exercises,
-book page, and solutions get added, with the manifest (`info.toml`)
-extended so the watcher picks them up automatically.
+**Teaching each phase:** ask for "the next chapter" (drills), "a challenge", or
+"the next project". Drills get a book page + exercises + solutions, wired into
+that chapter's `exercises/<chapter>/manifest.toml`; challenges and projects are
+standalone with their own runner/checks.

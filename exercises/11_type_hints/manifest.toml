@@ -1,0 +1,63 @@
+# Manifest for exercises/11_type_hints/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "hints1"
+hint = """
+title: str = "Book"
+    def add(a: int, b: int) -> int:
+        return a + b
+"""
+
+[[exercises]]
+name = "hints2"
+hint = """
+Annotate the return as None (functions with no return value use -> None):
+    def log(message: str) -> None:
+        messages.append(message)
+"""
+
+[[exercises]]
+name = "hints3"
+hint = """
+Use built-in generics:
+    scores: list[int] = [90, 80]
+    def totals(prices: dict[str, int]) -> int: ...
+"""
+
+[[exercises]]
+name = "hints4"
+hint = """
+Union with None:
+    nickname: str | None = None
+    def first_or_none(items: list[int]) -> int | None: ...
+"""
+
+[[exercises]]
+name = "hints5"
+hint = """
+Don't change shout — inspect it:
+    actual_type = type(shout("hi"))          # str
+    declared_return = shout.__annotations__["return"]   # int
+Hints aren't enforced, so the runtime type and the declared type differ.
+"""
+
+[[exercises]]
+name = "hints6"
+hint = """
+from dataclasses import dataclass
+    @dataclass
+    class User:
+        name: str
+        age: int
+"""
+
+[[exercises]]
+name = "hints7"
+hint = """
+def summarize(scores: list[int]) -> dict[str, int]:
+        return {"count": len(scores), "total": sum(scores), "max": max(scores)}
+"""

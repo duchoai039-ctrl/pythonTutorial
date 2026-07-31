@@ -1,0 +1,13 @@
+# Manifest for exercises/00_intro/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "intro1"
+hint = """
+Nothing is broken here yet. Just delete the line that says
+    # I AM NOT DONE
+at the top of the file and save. The watcher will notice and move you on.
+"""

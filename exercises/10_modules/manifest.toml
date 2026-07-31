@@ -1,0 +1,53 @@
+# Manifest for exercises/10_modules/
+# This chapter's drills, in order. `name` maps to <name>.py in this folder;
+# `hint` is what `plings hint <name>` shows. To add a drill: drop a .py file
+# here and add a block below. (The chapter's position comes from the folder
+# name, so no central file needs editing.)
+
+[[exercises]]
+name = "mod1"
+hint = """
+import math
+    root = math.sqrt(144)
+    pi_2dp = round(math.pi, 2)
+"""
+
+[[exercises]]
+name = "mod2"
+hint = """
+from math import factorial, gcd
+    fact5 = factorial(5)
+    g = gcd(12, 18)
+"""
+
+[[exercises]]
+name = "mod3"
+hint = """
+greetings.py is in the same folder. Import from it by its filename (no .py):
+    from greetings import greet, GREETING
+    msg = greet("Ada")
+"""
+
+[[exercises]]
+name = "mod4"
+hint = """
+if __name__ == "__main__":
+        ran_as_script = True
+Because the watcher runs the file directly, __name__ is "__main__" here.
+"""
+
+[[exercises]]
+name = "mod5"
+hint = """
+shapes/ is a package, circle is a module inside it:
+    from shapes.circle import circle_area
+    a = circle_area(2)
+"""
+
+[[exercises]]
+name = "mod6"
+hint = """
+from collections import Counter
+    counts = Counter("banana")
+    most = counts.most_common(1)
+"""
